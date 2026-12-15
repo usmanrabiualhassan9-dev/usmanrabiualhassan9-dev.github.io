@@ -4,127 +4,1256 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Usman Rabiu | Portfolio</title>
+
+    <meta name="description" content="Official portfolio of Usman Rabiu, Electrical Engineering undergraduate interested in Python, Data Analytics, Artificial Intelligence and Machine Learning.">
+
+    <meta name="author" content="Usman Rabiu">
+
+    <title>Usman Rabiu | Engineering & AI Portfolio</title>
 
     <style>
+        /* =========================
+           1. GLOBAL SETTINGS
+        ========================== */
+
+        :root {
+            --bg: #0b1120;
+            --surface: #111c30;
+            --card: #17243a;
+            --text: #f1f5f9;
+            --muted: #a9b8cc;
+            --accent: #38bdf8;
+            --border: #263b57;
+            --shadow: rgba(0,0,0,0.2);
+        }
+
+        body.light {
+            --bg: #f5f8fc;
+            --surface: #ffffff;
+            --card: #ffffff;
+            --text: #142033;
+            --muted: #526175;
+            --accent: #0284c7;
+            --border: #dce5ef;
+            --shadow: rgba(0,0,0,0.07);
+        }
+
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
+            scroll-behavior: smooth;
         }
 
         body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #101827;
-            color: white;
-            line-height: 1.6;
-        }
-
-        header {
-            padding: 60px 20px;
-            text-align: center;
-            background: #1d3557;
-        }
-
-        header h1 {
-            font-size: 36px;
-            margin-bottom: 5px;
-        }
-
-        header p {
-            color: #d5e5f5;
-        }
-
-        section {
-            max-width: 850px;
-            margin: auto;
-            padding: 30px 20px;
-        }
-
-        h2 {
-            color: #65c7f7;
-        }
-
-        .card {
-            background: #1e293b;
-            padding: 18px;
-            margin: 14px 0;
-            border-radius: 10px;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            transition: background 0.3s, color 0.3s;
         }
 
         a {
-            color: #65c7f7;
+            color: var(--accent);
+            text-decoration: none;
         }
 
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #1d3557;
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
         }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        .section {
+            padding: 85px 0;
+            scroll-margin-top: 85px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .highlight {
+            color: var(--accent);
+        }
+
+        /* =========================
+           2. NAVIGATION
+        ========================== */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            min-height: 72px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 23px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-btn,
+        .menu-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 9px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .menu-btn {
+            display: none;
+        }
+
+        /* =========================
+           3. BUTTONS
+        ========================== */
+
+        .btn {
+            display: inline-block;
+            padding: 12px 23px;
+            background: var(--accent);
+            color: #061322;
+            border-radius: 8px;
+            font-weight: bold;
+            border: 1px solid var(--accent);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            opacity: 0.9;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+        }
+
+        /* =========================
+           4. HOME / HERO
+        ========================== */
+
+        .hero {
+            min-height: 620px;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(
+                    circle at 85% 30%,
+                    rgba(56,189,248,0.12),
+                    transparent 35%
+                ),
+                var(--bg);
+        }
+
+        .hero-content {
+            max-width: 780px;
+            padding: 80px 0;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--accent);
+            border: 1px solid var(--border);
+            padding: 7px 14px;
+            border-radius: 30px;
+            margin-bottom: 22px;
+            font-size: 13px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-size: clamp(18px, 3vw, 25px);
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            max-width: 680px;
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .hero-tags {
+            margin-top: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--accent);
+            border-radius: 25px;
+            padding: 7px 14px;
+            font-size: 13px;
+        }
+
+        /* =========================
+           5. ABOUT
+        ========================== */
+
+        .about-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px var(--shadow);
+        }
+
+        .about-box p {
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 28px;
+        }
+
+        .stat {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat h3 {
+            color: var(--accent);
+            font-size: 25px;
+        }
+
+        .stat p {
+            font-size: 13px;
+            margin: 5px 0 0;
+        }
+
+        /* =========================
+           6. EDUCATION
+        ========================== */
+
+        .education-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 800px;
+            margin: auto;
+            border-left: 4px solid var(--accent);
+        }
+
+        .education-card h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .education-card p {
+            color: var(--muted);
+            margin: 8px 0;
+        }
+
+        .education-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .detail {
+            background: var(--surface);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .detail strong {
+            color: var(--accent);
+            display: block;
+        }
+
+        /* =========================
+           7. SKILLS
+        ========================== */
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 25px var(--shadow);
+        }
+
+        .card h3 {
+            color: var(--accent);
+            font-size: 19px;
+            margin-bottom: 13px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 15px;
+        }
+
+        .skill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* =========================
+           8. PROJECTS
+        ========================== */
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card p {
+            margin-bottom: 15px;
+        }
+
+        .project-card .status {
+            margin-top: auto;
+            display: inline-block;
+            align-self: flex-start;
+            padding: 5px 10px;
+            background: var(--surface);
+            color: var(--accent);
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* =========================
+           9. LEADERSHIP
+        ========================== */
+
+        .activity {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 23px;
+            border-radius: 10px;
+        }
+
+        .activity h3 {
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .activity p {
+            color: var(--muted);
+        }
+
+        /* =========================
+           10. CONTACT
+        ========================== */
+
+        .contact-box {
+            max-width: 750px;
+            margin: auto;
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 40px 25px;
+            border-radius: 15px;
+        }
+
+        .contact-box > p {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            background: var(--card);
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-item strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* =========================
+           11. FOOTER
+        ========================== */
+
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 28px 15px;
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* =========================
+           12. ANIMATIONS
+        ========================== */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.7s, transform 0.7s;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================
+           13. MOBILE RESPONSIVENESS
+        ========================== */
+
+        @media (max-width: 800px) {
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: var(--surface);
+                padding: 25px;
+                flex-direction: column;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-container {
+                min-height: 72px;
+            }
+
+            .hero {
+                min-height: 550px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .section {
+                padding: 65px 0;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+
+            .about-box {
+                padding: 22px;
+            }
+
+            .education-details {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* Respect reduced-motion preferences */
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
     </style>
 </head>
 
 <body>
 
-<header>
-    <h1>Usman Rabiu</h1>
-    <p>Electrical Engineering Student</p>
-    <p>Python | Machine Learning | Electronics</p>
+<!-- =========================
+     NAVIGATION
+========================== -->
+
+<nav class="navbar">
+
+    <div class="container nav-container">
+
+        <a href="#home" class="logo">USMAN.</a>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#leadership">Leadership</a></li>
+            <li><a href="#contact">Contact</a></li>
+
+        </ul>
+
+        <div class="nav-actions">
+
+            <button class="icon-btn" id="themeBtn"
+                    aria-label="Switch color theme">
+                ☀️
+            </button>
+
+            <button class="menu-btn" id="menuBtn"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HOME
+========================== -->
+
+<header class="hero" id="home">
+
+    <div class="container hero-content reveal">
+
+        <span class="eyebrow">
+            Welcome to my professional portfolio
+        </span>
+
+        <h1>
+            Hello, I'm <span class="highlight">Usman Rabiu</span>.
+        </h1>
+
+        <h2>
+            Electrical Engineering Undergraduate |
+            Python | AI & Machine Learning
+        </h2>
+
+        <p>
+            I am passionate about engineering, programming,
+            data analytics and Artificial Intelligence.
+
+            I am continuously developing my technical
+            knowledge and exploring how programming and
+            intelligent technologies can solve real-world
+            engineering problems.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#projects" class="btn">
+                Explore My Projects
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                Contact Me
+            </a>
+
+        </div>
+
+        <div class="hero-tags">
+
+            <span class="tag">Python</span>
+            <span class="tag">Data Analytics</span>
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Electrical Engineering</span>
+
+        </div>
+
+    </div>
+
 </header>
 
-<section>
-    <h2>About Me</h2>
-    <p>
-        I am an Electrical Engineering student
-        interested in programming, machine learning,
-        electronics and modern technology.
-        I enjoy learning and building practical projects.
-    </p>
+
+<!-- =========================
+     ABOUT ME
+========================== -->
+
+<section class="section" id="about">
+
+    <div class="container reveal">
+
+        <h2 class="section-title">About Me</h2>
+
+        <p class="section-subtitle">
+            Get to know me and my professional interests.
+        </p>
+
+        <div class="about-box">
+
+            <p>
+                My name is <strong>Usman Rabiu</strong>.
+                I am an Electrical Engineering undergraduate
+                at Aliko Dangote University of Science and
+                Technology, Wudil.
+            </p>
+
+            <p>
+                My academic and professional interests include
+                electrical engineering, programming, data
+                analysis, Artificial Intelligence and
+                Machine Learning.
+            </p>
+
+            <p>
+                I am currently developing my programming
+                abilities in Python while building on my
+                foundational knowledge of C, C++ and MATLAB.
+                I also practise machine learning and data
+                analysis using Google Colab.
+            </p>
+
+            <p>
+                I believe in continuous learning, practical
+                experience, collaboration and using technology
+                to address real-world challenges.
+            </p>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <h3>4.68/5.00</h3>
+                    <p>CGPA</p>
+                </div>
+
+                <div class="stat">
+                    <h3>300</h3>
+                    <p>Academic Level</p>
+                </div>
+
+                <div class="stat">
+                    <h3>2029</h3>
+                    <p>Expected Graduation</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
 
-<section>
-    <h2>My Skills</h2>
 
-    <div class="card">
-        <h3>Programming</h3>
-        <p>Python, NumPy, Pandas</p>
+<!-- =========================
+     EDUCATION
+========================== -->
+
+<section class="section" id="education">
+
+    <div class="container reveal">
+
+        <h2 class="section-title">Education</h2>
+
+        <p class="section-subtitle">
+            My academic background and qualifications.
+        </p>
+
+        <div class="education-card">
+
+            <h3>B.Eng. Electrical Engineering</h3>
+
+            <p>
+                Aliko Dangote University of Science and
+                Technology, Wudil, Kano State, Nigeria.
+            </p>
+
+            <div class="education-details">
+
+                <div class="detail">
+                    <strong>Academic Level</strong>
+                    300 Level
+                </div>
+
+                <div class="detail">
+                    <strong>CGPA</strong>
+                    4.68 / 5.00
+                </div>
+
+                <div class="detail">
+                    <strong>Expected Graduation</strong>
+                    2029
+                </div>
+
+                <div class="detail">
+                    <strong>Programme</strong>
+                    Bachelor of Engineering
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="card">
-        <h3>Machine Learning</h3>
-        <p>Scikit-learn, Regression, Classification</p>
-    </div>
-
-    <div class="card">
-        <h3>Electrical Engineering</h3>
-        <p>Electronics, Electrical Circuits, ESP32</p>
-    </div>
 </section>
 
-<section>
-    <h2>My Projects</h2>
 
-    <div class="card">
-        <h3>Student Score Prediction</h3>
-        <p>A machine learning project using Python.</p>
-        <p>Project status: Coming soon.</p>
+<!-- =========================
+     TECHNICAL SKILLS
+========================== -->
+
+<section class="section" id="skills">
+
+    <div class="container reveal">
+
+        <h2 class="section-title">Technical Skills</h2>
+
+        <p class="section-subtitle">
+            Technologies and technical areas I am developing.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <h3>Programming</h3>
+
+                <p>
+                    Programming fundamentals and problem-solving
+                    using different programming languages.
+                </p>
+
+                <div class="skill-list">
+                    <span class="skill">Python</span>
+                    <span class="skill">C</span>
+                    <span class="skill">C++</span>
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Data Analytics</h3>
+
+                <p>
+                    Working with data, exploring datasets
+                    and learning to extract useful insights.
+                </p>
+
+                <div class="skill-list">
+                    <span class="skill">Data Analysis</span>
+                    <span class="skill">NumPy</span>
+                    <span class="skill">Pandas</span>
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Artificial Intelligence</h3>
+
+                <p>
+                    Learning foundational machine learning
+                    techniques and predictive modelling.
+                </p>
+
+                <div class="skill-list">
+                    <span class="skill">Machine Learning</span>
+                    <span class="skill">Linear Regression</span>
+                    <span class="skill">Logistic Regression</span>
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Engineering Tools</h3>
+
+                <p>
+                    Using computational tools for engineering
+                    calculations, data analysis and learning.
+                </p>
+
+                <div class="skill-list">
+                    <span class="skill">MATLAB</span>
+                    <span class="skill">Google Colab</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p style="text-align:center; color:var(--muted);
+                  margin-top:25px; font-size:13px;">
+            Note: These represent my current knowledge,
+            foundational abilities and ongoing learning.
+        </p>
+
     </div>
 
-    <div class="card">
-        <h3>Electrical Engineering Projects</h3>
-        <p>Practical electronics and engineering projects.</p>
-        <p>Project status: Coming soon.</p>
-    </div>
 </section>
 
-<section>
-    <h2>Contact</h2>
-    <p>GitHub: <a href="https://github.com/YOUR-USERNAME">
-        Visit my GitHub</a></p>
+
+<!-- =========================
+     PROJECTS
+========================== -->
+
+<section class="section" id="projects">
+
+    <div class="container reveal">
+
+        <h2 class="section-title">Projects & Practical Learning</h2>
+
+        <p class="section-subtitle">
+            My practical experience and ongoing technical work.
+        </p>
+
+        <div class="grid">
+
+
+            <div class="card project-card">
+
+                <h3>Python Data Analysis Practice</h3>
+
+                <p>
+                    Practising data analysis with Python to
+                    explore datasets, understand information
+                    and derive useful insights.
+                </p>
+
+                <span class="status">
+                    Practical Learning
+                </span>
+
+            </div>
+
+
+            <div class="card project-card">
+
+                <h3>Linear Regression Model</h3>
+
+                <p>
+                    Implemented a Linear Regression model
+                    using Python as part of my Machine
+                    Learning practice.
+                </p>
+
+                <span class="status">
+                    Practised
+                </span>
+
+            </div>
+
+
+            <div class="card project-card">
+
+                <h3>Logistic Regression Model</h3>
+
+                <p>
+                    Practising Logistic Regression for
+                    classification and probability-based
+                    prediction using Python.
+                </p>
+
+                <span class="status">
+                    Practised
+                </span>
+
+            </div>
+
+
+            <div class="card project-card">
+
+                <h3>Electrical Engineering with Python</h3>
+
+                <p>
+                    Developing practical engineering
+                    calculations using Python, including
+                    electrical resistance, voltage, current
+                    and power.
+                </p>
+
+                <span class="status">
+                    Developing
+                </span>
+
+            </div>
+
+
+            <div class="card project-card">
+
+                <h3>Student Score Prediction</h3>
+
+                <p>
+                    A planned Machine Learning project
+                    exploring how academic data can be
+                    used to predict student performance.
+                </p>
+
+                <span class="status">
+                    Planned
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
+
+
+<!-- =========================
+     LEADERSHIP & ACTIVITIES
+========================== -->
+
+<section class="section" id="leadership">
+
+    <div class="container reveal">
+
+        <h2 class="section-title">
+            Leadership & Activities
+        </h2>
+
+        <p class="section-subtitle">
+            Academic participation, peer learning
+            and extracurricular involvement.
+        </p>
+
+        <div class="grid">
+
+            <div class="activity">
+
+                <h3>Student Tutor — SUG</h3>
+
+                <p>
+                    Students' Union Government.
+                    Conducts academic tutorials for fellow
+                    students and supports peer learning.
+                </p>
+
+            </div>
+
+
+            <div class="activity">
+
+                <h3>Student Tutor — NIEEE</h3>
+
+                <p>
+                    Nigerian Institution of Electrical
+                    and Electronics Engineers.
+                    Participates in delivering technical
+                    tutorials to fellow engineering students.
+                </p>
+
+            </div>
+
+
+            <div class="activity">
+
+                <h3>Member — MSSN</h3>
+
+                <p>
+                    Muslim Students' Society of Nigeria.
+                    Participates in educational and
+                    community activities.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT
+========================== -->
+
+<section class="section" id="contact">
+
+    <div class="container reveal">
+
+        <h2 class="section-title">Contact Me</h2>
+
+        <p class="section-subtitle">
+            Let's connect and explore opportunities.
+        </p>
+
+        <div class="contact-box">
+
+            <p>
+                I am interested in learning opportunities,
+                internships, engineering, programming and
+                technology-related collaboration.
+            </p>
+
+
+            <div class="contact-item">
+
+                <strong>Email Address</strong>
+
+                <a href="mailto:usmanrabiualhassan9@gmail.com">
+                    usmanrabiualhassan9@gmail.com
+                </a>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <strong>Phone Number</strong>
+
+                <a href="tel:+2349124238225">
+                    +234 912 423 8225
+                </a>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <strong>GitHub</strong>
+
+                <a href="https://github.com/usmanrabiualhassan9-dev"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Visit My GitHub Profile
+                </a>
+
+            </div>
+
+
+            <a href="Usman_Rabiu_CV_Updated.pdf"
+               class="btn"
+               download
+               style="margin-top:20px;">
+
+                Download My CV
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================== -->
 
 <footer>
-    <p>© 2026 Usman Rabiu. All rights reserved.</p>
+
+    <div class="container">
+
+        <p>
+            © <span id="year"></span> Usman Rabiu.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Electrical Engineering | Programming |
+            Artificial Intelligence
+        </p>
+
+    </div>
+
 </footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================== -->
+
+<script>
+
+    // Mobile navigation
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", function () {
+
+        const isOpen = navLinks.classList.toggle("open");
+
+        menuBtn.setAttribute("aria-expanded", isOpen);
+
+        menuBtn.textContent = isOpen ? "✕" : "☰";
+
+    });
+
+
+    // Close navigation after clicking a link
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+        link.addEventListener("click", function () {
+
+            navLinks.classList.remove("open");
+
+            menuBtn.setAttribute("aria-expanded", "false");
+
+            menuBtn.textContent = "☰";
+
+        });
+
+    });
+
+
+    // Dark and light mode
+
+    const themeBtn = document.getElementById("themeBtn");
+
+    themeBtn.addEventListener("click", function () {
+
+        document.body.classList.toggle("light");
+
+        const isLight = document.body.classList.contains("light");
+
+        themeBtn.textContent = isLight ? "🌙" : "☀️";
+
+    });
+
+
+    // Reveal sections on scrolling
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.12
+    });
+
+
+    document.querySelectorAll(".reveal").forEach(element => {
+
+        observer.observe(element);
+
+    });
+
+
+    // Automatically update copyright year
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+</script>
 
 </body>
 </html>
