@@ -1252,6 +1252,19 @@
 
     document.getElementById("year").textContent =
         new Date().getFullYear();
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://jexdeooderfkjsddrzyn.supabase.co";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+console.log("Supabase connected!");
+</script>
 
 </script>
 
