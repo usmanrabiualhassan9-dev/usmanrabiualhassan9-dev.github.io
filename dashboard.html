@@ -1,13 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Usman Portfolio Dashboard</title>
+<title>Usman Portfolio Admin Dashboard</title>
 
 <style>
 * { box-sizing: border-box; }
+
 body {
     margin: 0;
     padding: 20px;
@@ -15,7 +15,9 @@ body {
     background: #101827;
     color: white;
 }
-.container { max-width: 850px; margin: auto; }
+
+.container { max-width: 900px; margin: auto; }
+
 header {
     display: flex;
     justify-content: space-between;
@@ -23,13 +25,16 @@ header {
     flex-wrap: wrap;
     gap: 12px;
 }
+
 h1, h2 { color: #65c7f7; }
+
 .card {
     background: #1e293b;
     padding: 20px;
     border-radius: 12px;
     margin: 20px 0;
 }
+
 input, textarea, button {
     width: 100%;
     padding: 12px;
@@ -38,20 +43,53 @@ input, textarea, button {
     border: none;
     font: inherit;
 }
+
 textarea { min-height: 90px; }
+
 button {
     background: #2563eb;
     color: white;
     font-weight: bold;
     cursor: pointer;
 }
+
+button:disabled { opacity: .6; }
+
 .logout { width: auto; background: #dc2626; }
+
+.delete-btn { background: #dc2626; }
+.edit-btn { background: #0d9488; }
+.view-btn { background: #475569; }
+
+.record {
+    background: #101827;
+    padding: 14px;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+.record-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.record-actions button {
+    width: auto;
+    flex: 1;
+    min-width: 75px;
+}
+
 .status { color: #65c7f7; }
 a { color: #65c7f7; }
+small { color: #cbd5e1; }
+
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
 <header>
@@ -66,74 +104,121 @@ a { color: #65c7f7; }
 
 <div id="dashboard" style="display:none;">
 
-    <div class="card">
-        <h2>Add Certificate</h2>
-        <form id="certificateForm">
-            <input id="certTitle" placeholder="Certificate title" required>
-            <input id="certInstitution" placeholder="Institution / Provider">
-            <input id="certDate" type="date">
-            <textarea id="certDescription" placeholder="Description"></textarea>
-            <label>Certificate file (PDF or image)</label>
-            <input id="certFile" type="file" accept=".pdf,image/*">
-            <button type="submit">Save Certificate</button>
-        </form>
-    </div>
+<!-- CERTIFICATES -->
+<div class="card">
+    <h2>Certificates</h2>
 
-    <div class="card">
-        <h2>Add Engineering Project</h2>
-        <form id="projectForm">
-            <input id="projectTitle" placeholder="Project title" required>
-            <input id="projectCategory" placeholder="Category">
-            <textarea id="projectDescription" placeholder="Project description"></textarea>
-            <input id="projectTech" placeholder="Technologies used">
-            <input id="projectUrl" type="url" placeholder="Project live link">
-            <input id="projectGithub" type="url" placeholder="GitHub link">
-            <label>Project image (optional)</label>
-            <input id="projectImage" type="file" accept="image/*">
-            <button type="submit">Save Project</button>
-        </form>
-    </div>
+    <form id="certificateForm">
+        <input id="certTitle" placeholder="Certificate title" required>
+        <input id="certInstitution" placeholder="Institution / Provider">
+        <input id="certDate" type="date">
+        <textarea id="certDescription" placeholder="Description"></textarea>
 
-    <div class="card">
-        <h2>Add Skill</h2>
-        <form id="skillForm">
-            <input id="skillName" placeholder="Skill name" required>
-            <input id="skillCategory" placeholder="Category">
-            <button type="submit">Save Skill</button>
-        </form>
-    </div>
+        <label>Certificate file (PDF or image)</label>
+        <input id="certFile" type="file" accept=".pdf,image/*">
 
-    <div class="card">
-        <h2>Add Education</h2>
-        <form id="educationForm">
-            <input id="eduInstitution" placeholder="Institution" required>
-            <input id="eduQualification" placeholder="Qualification">
-            <input id="eduCourse" placeholder="Course">
-            <label>Start date</label>
-            <input id="eduStart" type="date">
-            <label>End date</label>
-            <input id="eduEnd" type="date">
-            <textarea id="eduDescription" placeholder="Description"></textarea>
-            <button type="submit">Save Education</button>
-        </form>
-    </div>
+        <button type="submit" id="certSaveBtn">Save Certificate</button>
+        <button type="button" id="certCancel" style="display:none;background:#64748b;">
+            Cancel Edit
+        </button>
+    </form>
 
-    <div class="card">
-        <h2>Upload CV</h2>
-        <input id="cvFile" type="file" accept=".pdf">
-        <button id="uploadCV">Upload CV</button>
-        <p id="cvResult"></p>
-    </div>
+    <h3>Manage Certificates</h3>
+    <div id="certList">Loading certificates...</div>
+</div>
 
-    <p id="result" class="status"></p>
+<!-- PROJECTS -->
+<div class="card">
+    <h2>Engineering Projects</h2>
+
+    <form id="projectForm">
+        <input id="projectTitle" placeholder="Project title" required>
+        <input id="projectCategory" placeholder="Category">
+        <textarea id="projectDescription" placeholder="Project description"></textarea>
+        <input id="projectTech" placeholder="Technologies used">
+        <input id="projectUrl" type="url" placeholder="Project live link">
+        <input id="projectGithub" type="url" placeholder="GitHub link">
+
+        <label>Project image (optional)</label>
+        <input id="projectImage" type="file" accept="image/*">
+
+        <button type="submit" id="projectSaveBtn">Save Project</button>
+        <button type="button" id="projectCancel" style="display:none;background:#64748b;">
+            Cancel Edit
+        </button>
+    </form>
+
+    <h3>Manage Projects</h3>
+    <div id="projectList">Loading projects...</div>
+</div>
+
+<!-- SKILLS -->
+<div class="card">
+    <h2>Skills</h2>
+
+    <form id="skillForm">
+        <input id="skillName" placeholder="Skill name" required>
+        <input id="skillCategory" placeholder="Category">
+
+        <button type="submit" id="skillSaveBtn">Save Skill</button>
+        <button type="button" id="skillCancel" style="display:none;background:#64748b;">
+            Cancel Edit
+        </button>
+    </form>
+
+    <h3>Manage Skills</h3>
+    <div id="skillList">Loading skills...</div>
+</div>
+
+<!-- EDUCATION -->
+<div class="card">
+    <h2>Education</h2>
+
+    <form id="educationForm">
+        <input id="eduInstitution" placeholder="Institution" required>
+        <input id="eduQualification" placeholder="Qualification">
+        <input id="eduCourse" placeholder="Course">
+
+        <label>Start date</label>
+        <input id="eduStart" type="date">
+
+        <label>End date</label>
+        <input id="eduEnd" type="date">
+
+        <textarea id="eduDescription" placeholder="Description"></textarea>
+
+        <button type="submit" id="eduSaveBtn">Save Education</button>
+        <button type="button" id="eduCancel" style="display:none;background:#64748b;">
+            Cancel Edit
+        </button>
+    </form>
+
+    <h3>Manage Education</h3>
+    <div id="educationList">Loading education...</div>
+</div>
+
+<!-- CV -->
+<div class="card">
+    <h2>Upload CV</h2>
+
+    <input id="cvFile" type="file" accept=".pdf">
+    <button id="uploadCV">Upload CV</button>
+    <p id="cvResult"></p>
+</div>
+
+<p id="result" class="status"></p>
+
 </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://jexdeooderfkjsddrzyn.supabase.co";
-const SUPABASE_KEY = "sb_publishable_gLOq_xH6ZnvyJheJqGH8cQ_VaPwcuB6";
+const SUPABASE_URL =
+"https://jexdeooderfkjsddrzyn.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_gLOq_xH6ZnvyJheJqGH8cQ_VaPwcuB6";
 
 const db = window.supabase.createClient(
     SUPABASE_URL,
@@ -144,10 +229,33 @@ const statusText = document.getElementById("status");
 const dashboard = document.getElementById("dashboard");
 const result = document.getElementById("result");
 
-async function checkAdmin() {
-    const { data: userData, error } = await db.auth.getUser();
+const editing = {
+    certificates: null,
+    projects: null,
+    skills: null,
+    education: null
+};
 
-    if (error || !userData.user) {
+let records = {
+    certificates: [],
+    projects: [],
+    skills: [],
+    education: []
+};
+
+function showResult(message) {
+    result.textContent = message;
+}
+
+function safeText(value) {
+    return value == null || value === "" ? "Not provided" : String(value);
+}
+
+// ADMIN VERIFICATION
+async function checkAdmin() {
+    const { data, error } = await db.auth.getUser();
+
+    if (error || !data.user) {
         window.location.href = "admin.html";
         return;
     }
@@ -155,7 +263,7 @@ async function checkAdmin() {
     const { data: admin, error: adminError } = await db
         .from("admin_users")
         .select("id")
-        .eq("id", userData.user.id)
+        .eq("id", data.user.id)
         .maybeSingle();
 
     if (adminError || !admin) {
@@ -166,14 +274,18 @@ async function checkAdmin() {
 
     statusText.textContent = "Welcome, Admin. Your access is verified.";
     dashboard.style.display = "block";
+
+    await loadAllRecords();
 }
 
-checkAdmin();
-
+// FILE UPLOAD
 async function uploadFile(file, folder) {
     if (!file) return null;
 
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const safeName = file.name.replace(
+        /[^a-zA-Z0-9._-]/g, "_"
+    );
+
     const path = folder + "/" + Date.now() + "_" + safeName;
 
     const { error } = await db.storage
@@ -189,108 +301,372 @@ async function uploadFile(file, folder) {
     return data.publicUrl;
 }
 
-function showResult(message) {
-    result.textContent = message;
+// LOAD ALL RECORDS
+async function loadAllRecords() {
+    const tables = [
+        ["certificates", "certList", "certificates"],
+        ["projects", "projectList", "projects"],
+        ["skills", "skillList", "skills"],
+        ["education", "educationList", "education"]
+    ];
+
+    for (const [table, elementId, key] of tables) {
+        const { data, error } = await db
+            .from(table)
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        const container = document.getElementById(elementId);
+
+        if (error) {
+            container.textContent = "Error: " + error.message;
+            records[key] = [];
+            continue;
+        }
+
+        records[key] = data || [];
+        displayRecords(key, container);
+    }
 }
 
-// ADD CERTIFICATE
+// DISPLAY RECORDS
+function displayRecords(type, container) {
+    container.textContent = "";
+
+    const items = records[type];
+
+    if (!items.length) {
+        container.textContent = "No records found.";
+        return;
+    }
+
+    items.forEach(item => {
+        const box = document.createElement("div");
+        box.className = "record";
+
+        const heading = document.createElement("h3");
+
+        heading.textContent =
+            item.title ||
+            item.name ||
+            item.institution ||
+            "Record";
+
+        box.appendChild(heading);
+
+        const details = document.createElement("small");
+
+        if (type === "certificates") {
+            details.textContent =
+                safeText(item.institution) +
+                " | " + safeText(item.issue_date);
+        } else if (type === "projects") {
+            details.textContent = safeText(item.category);
+        } else if (type === "skills") {
+            details.textContent = safeText(item.category);
+        } else {
+            details.textContent =
+                safeText(item.qualification) +
+                " | " + safeText(item.course);
+        }
+
+        box.appendChild(details);
+
+        const actions = document.createElement("div");
+        actions.className = "record-actions";
+
+        const view = document.createElement("button");
+        view.textContent = "View";
+        view.className = "view-btn";
+        view.onclick = () => viewRecord(type, item.id);
+
+        const edit = document.createElement("button");
+        edit.textContent = "Edit";
+        edit.className = "edit-btn";
+        edit.onclick = () => editRecord(type, item.id);
+
+        const del = document.createElement("button");
+        del.textContent = "Delete";
+        del.className = "delete-btn";
+        del.onclick = () => deleteRecord(type, item.id);
+
+        actions.append(view, edit, del);
+        box.appendChild(actions);
+
+        container.appendChild(box);
+    });
+}
+
+// VIEW RECORD
+function viewRecord(type, id) {
+    const item = records[type].find(x => x.id === id);
+    if (!item) return;
+
+    const details = Object.entries(item)
+        .map(([key, value]) => key + ": " + safeText(value))
+        .join("\n");
+
+    alert(details);
+}
+
+// EDIT RECORD
+function editRecord(type, id) {
+    const item = records[type].find(x => x.id === id);
+    if (!item) return;
+
+    editing[type] = id;
+
+    if (type === "certificates") {
+        document.getElementById("certTitle").value = item.title || "";
+        document.getElementById("certInstitution").value = item.institution || "";
+        document.getElementById("certDate").value = item.issue_date || "";
+        document.getElementById("certDescription").value = item.description || "";
+        document.getElementById("certSaveBtn").textContent = "Update Certificate";
+        document.getElementById("certCancel").style.display = "block";
+    }
+
+    if (type === "projects") {
+        document.getElementById("projectTitle").value = item.title || "";
+        document.getElementById("projectCategory").value = item.category || "";
+        document.getElementById("projectDescription").value = item.description || "";
+        document.getElementById("projectTech").value = item.technologies || "";
+        document.getElementById("projectUrl").value = item.project_url || "";
+        document.getElementById("projectGithub").value = item.github_url || "";
+        document.getElementById("projectSaveBtn").textContent = "Update Project";
+        document.getElementById("projectCancel").style.display = "block";
+    }
+
+    if (type === "skills") {
+        document.getElementById("skillName").value = item.name || "";
+        document.getElementById("skillCategory").value = item.category || "";
+        document.getElementById("skillSaveBtn").textContent = "Update Skill";
+        document.getElementById("skillCancel").style.display = "block";
+    }
+
+    if (type === "education") {
+        document.getElementById("eduInstitution").value = item.institution || "";
+        document.getElementById("eduQualification").value = item.qualification || "";
+        document.getElementById("eduCourse").value = item.course || "";
+        document.getElementById("eduStart").value = item.start_date || "";
+        document.getElementById("eduEnd").value = item.end_date || "";
+        document.getElementById("eduDescription").value = item.description || "";
+        document.getElementById("eduSaveBtn").textContent = "Update Education";
+        document.getElementById("eduCancel").style.display = "block";
+    }
+
+    showResult("Editing record. Make your changes in the form.");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// CANCEL EDIT
+function cancelEdit(type) {
+    editing[type] = null;
+
+    const formIds = {
+        certificates: "certificateForm",
+        projects: "projectForm",
+        skills: "skillForm",
+        education: "educationForm"
+    };
+
+    const buttonIds = {
+        certificates: ["certSaveBtn", "certCancel", "Save Certificate"],
+        projects: ["projectSaveBtn", "projectCancel", "Save Project"],
+        skills: ["skillSaveBtn", "skillCancel", "Save Skill"],
+        education: ["eduSaveBtn", "eduCancel", "Save Education"]
+    };
+
+    document.getElementById(formIds[type]).reset();
+
+    const [saveId, cancelId, label] = buttonIds[type];
+
+    document.getElementById(saveId).textContent = label;
+    document.getElementById(cancelId).style.display = "none";
+
+    showResult("Edit cancelled.");
+}
+
+document.getElementById("certCancel").onclick =
+    () => cancelEdit("certificates");
+
+document.getElementById("projectCancel").onclick =
+    () => cancelEdit("projects");
+
+document.getElementById("skillCancel").onclick =
+    () => cancelEdit("skills");
+
+document.getElementById("eduCancel").onclick =
+    () => cancelEdit("education");
+
+// DELETE RECORD
+async function deleteRecord(type, id) {
+    const confirmed = confirm(
+        "Are you sure you want to permanently delete this record?"
+    );
+
+    if (!confirmed) return;
+
+    const { error } = await db
+        .from(type)
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        showResult("Delete error: " + error.message);
+        return;
+    }
+
+    showResult("Record deleted successfully.");
+
+    await loadAllRecords();
+}
+
+// CERTIFICATE FORM
 document.getElementById("certificateForm")
 .addEventListener("submit", async function(event) {
     event.preventDefault();
     showResult("Saving certificate...");
 
     try {
-        const file = document.getElementById("certFile").files[0];
-        const fileUrl = await uploadFile(file, "certificates");
+        const id = editing.certificates;
+        const old = records.certificates.find(x => x.id === id);
 
-        const { error } = await db.from("certificates").insert({
+        const file = document.getElementById("certFile").files[0];
+        const uploaded = file
+            ? await uploadFile(file, "certificates")
+            : null;
+
+        const payload = {
             title: document.getElementById("certTitle").value,
             institution: document.getElementById("certInstitution").value,
             issue_date: document.getElementById("certDate").value || null,
             description: document.getElementById("certDescription").value,
-            file_url: fileUrl
-        });
+            file_url: uploaded || old?.file_url || null
+        };
 
+        const query = id
+            ? db.from("certificates").update(payload).eq("id", id)
+            : db.from("certificates").insert({
+                ...payload,
+                is_published: true
+            });
+
+        const { error } = await query;
         if (error) throw error;
 
-        this.reset();
+        cancelEdit("certificates");
         showResult("Certificate saved successfully!");
+        await loadAllRecords();
+
     } catch (error) {
         showResult("Error: " + error.message);
     }
 });
 
-// ADD PROJECT
+// PROJECT FORM
 document.getElementById("projectForm")
 .addEventListener("submit", async function(event) {
     event.preventDefault();
     showResult("Saving project...");
 
     try {
-        const file = document.getElementById("projectImage").files[0];
-        const imageUrl = await uploadFile(file, "projects");
+        const id = editing.projects;
+        const old = records.projects.find(x => x.id === id);
 
-        const { error } = await db.from("projects").insert({
+        const file = document.getElementById("projectImage").files[0];
+        const uploaded = file
+            ? await uploadFile(file, "projects")
+            : null;
+
+        const payload = {
             title: document.getElementById("projectTitle").value,
             category: document.getElementById("projectCategory").value,
             description: document.getElementById("projectDescription").value,
             technologies: document.getElementById("projectTech").value,
-            project_url: document.getElementById("projectUrl").value,
-            github_url: document.getElementById("projectGithub").value,
-            image_url: imageUrl
-        });
+            project_url: document.getElementById("projectUrl").value || null,
+            github_url: document.getElementById("projectGithub").value || null,
+            image_url: uploaded || old?.image_url || null
+        };
 
+        const query = id
+            ? db.from("projects").update(payload).eq("id", id)
+            : db.from("projects").insert({
+                ...payload,
+                is_published: true
+            });
+
+        const { error } = await query;
         if (error) throw error;
 
-        this.reset();
+        cancelEdit("projects");
         showResult("Project saved successfully!");
+        await loadAllRecords();
+
     } catch (error) {
         showResult("Error: " + error.message);
     }
 });
 
-// ADD SKILL
+// SKILL FORM
 document.getElementById("skillForm")
 .addEventListener("submit", async function(event) {
     event.preventDefault();
     showResult("Saving skill...");
 
-    const { error } = await db.from("skills").insert({
+    const id = editing.skills;
+
+    const payload = {
         name: document.getElementById("skillName").value,
         category: document.getElementById("skillCategory").value
-    });
+    };
+
+    const query = id
+        ? db.from("skills").update(payload).eq("id", id)
+        : db.from("skills").insert(payload);
+
+    const { error } = await query;
 
     if (error) {
         showResult("Error: " + error.message);
         return;
     }
 
-    this.reset();
+    cancelEdit("skills");
     showResult("Skill saved successfully!");
+    await loadAllRecords();
 });
 
-// ADD EDUCATION
+// EDUCATION FORM
 document.getElementById("educationForm")
 .addEventListener("submit", async function(event) {
     event.preventDefault();
     showResult("Saving education...");
 
-    const { error } = await db.from("education").insert({
+    const id = editing.education;
+
+    const payload = {
         institution: document.getElementById("eduInstitution").value,
         qualification: document.getElementById("eduQualification").value,
         course: document.getElementById("eduCourse").value,
         start_date: document.getElementById("eduStart").value || null,
         end_date: document.getElementById("eduEnd").value || null,
         description: document.getElementById("eduDescription").value
-    });
+    };
+
+    const query = id
+        ? db.from("education").update(payload).eq("id", id)
+        : db.from("education").insert(payload);
+
+    const { error } = await query;
 
     if (error) {
         showResult("Error: " + error.message);
         return;
     }
 
-    this.reset();
+    cancelEdit("education");
     showResult("Education saved successfully!");
+    await loadAllRecords();
 });
 
 // UPLOAD CV
@@ -309,21 +685,15 @@ document.getElementById("uploadCV")
     try {
         const url = await uploadFile(file, "cv");
 
-        cvResult.innerHTML = "";
+        cvResult.textContent = "";
+
         const link = document.createElement("a");
         link.href = url;
         link.textContent = "Open uploaded CV";
         link.target = "_blank";
-        link.rel = "noopener";
-        cvResult.appendChild(link);
+        link.rel = "noopener noreferrer";
 
-        const copyButton = document.createElement("button");
-        copyButton.textContent = "Copy CV link";
-        copyButton.onclick = async () => {
-            await navigator.clipboard.writeText(url);
-            cvResult.appendChild(document.createTextNode(" Link copied."));
-        };
-        cvResult.appendChild(copyButton);
+        cvResult.appendChild(link);
 
     } catch (error) {
         cvResult.textContent = "Error: " + error.message;
@@ -336,6 +706,9 @@ document.getElementById("logoutBtn")
     await db.auth.signOut();
     window.location.href = "admin.html";
 });
+
+checkAdmin();
 </script>
+
 </body>
 </html>
