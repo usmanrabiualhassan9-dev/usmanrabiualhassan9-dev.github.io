@@ -1270,6 +1270,126 @@ const supabaseClient = window.supabase.createClient(
 
 console.log("Supabase connected!");
 </script>
+    
+<script>
+async function loadPortfolioData() {
+    const sections = [
+        { table: "certificates", title: "My Certificates" },
+        { table: "projects", title: "My Engineering Projects" },
+        { table: "skills", title: "My Skills" },
+        { table: "education", title: "My Education" }
+    ];
+
+    const container = document.createElement("section");
+    container.id = "dashboard-content";
+    container.style.cssText =
+        "padding:40px 8%; color:inherit;";
+
+    const heading = document.createElement("h2");
+    heading.textContent = "My Latest Updates";
+    container.appendChild(heading);
+
+    const projectsSection = document.getElementById("projects");
+
+    if (projectsSection) {
+        projectsSection.after(container);
+    } else {
+        document.body.appendChild(container);
+    }
+
+    for (const section of sections) {
+        const heading = document.createElement("h3");
+        heading.textContent = section.title;
+        container.appendChild(heading);
+
+        const list = document.createElement("div");
+        list.style.cssText =
+            "display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin-bottom:30px;";
+
+        container.appendChild(list);
+
+        const { data, error } = await supabaseClient
+            .from(section.table)
+            .select("*")
+            .eq("is_published", true);
+
+        if (error) {
+            const message = document.createElement("p");
+            message.textContent = "Unable to load " + section.title;
+            list.appendChild(message);
+            continue;
+        }
+
+        if (!data || data.length === 0) {
+            const message = document.createElement("p");
+            message.textContent = "No published records yet.";
+            list.appendChild(message);
+            continue;
+        }
+
+        data.forEach(item => {
+            const card = document.createElement("div");
+            card.style.cssText =
+                "background:#1e293b; padding:20px; border-radius:12px; color:white;";
+
+            const title = document.createElement("h4");
+
+            title.textContent =
+                item.title || item.name || item.institution || "Information";
+
+            card.appendChild(title);
+
+            const details = [
+                item.institution,
+                item.qualification,
+                item.course,
+                item.category,
+                item.description,
+                item.technologies,
+                item.issue_date
+            ].filter(Boolean);
+
+            details.forEach(detail => {
+                const paragraph = document.createElement("p");
+                paragraph.textContent = detail;
+                card.appendChild(paragraph);
+            });
+
+            if (item.file_url) {
+                const link = document.createElement("a");
+                link.href = item.file_url;
+                link.textContent = "View Certificate";
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                card.appendChild(link);
+            }
+
+            if (item.github_url) {
+                const link = document.createElement("a");
+                link.href = item.github_url;
+                link.textContent = "View on GitHub";
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                card.appendChild(link);
+            }
+
+            if (item.project_url) {
+                const link = document.createElement("a");
+                link.href = item.project_url;
+                link.textContent = "View Project";
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                card.appendChild(link);
+            }
+
+            list.appendChild(card);
+        });
+    }
+}
+
+loadPortfolioData();
+</script>
+
 
 </body>
 </html>
