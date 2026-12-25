@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usman Portfolio Dashboard</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+.container { max-width: 850px; margin: auto; }
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+h1, h2 { color: #65c7f7; }
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+input, textarea, button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: none;
+    font: inherit;
+}
+textarea { min-height: 90px; }
+button {
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+.logout { width: auto; background: #dc2626; }
+.status { color: #65c7f7; }
+a { color: #65c7f7; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div>
+        <h1>Usman Portfolio</h1>
+        <p>Admin Dashboard</p>
+    </div>
+    <button class="logout" id="logoutBtn">Logout</button>
+</header>
+
+<p id="status" class="status">Checking admin access...</p>
+
+<div id="dashboard" style="display:none;">
+
+    <div class="card">
+        <h2>Add Certificate</h2>
+        <form id="certificateForm">
+            <input id="certTitle" placeholder="Certificate title" required>
+            <input id="certInstitution" placeholder="Institution / Provider">
+            <input id="certDate" type="date">
+            <textarea id="certDescription" placeholder="Description"></textarea>
+            <label>Certificate file (PDF or image)</label>
+            <input id="certFile" type="file" accept=".pdf,image/*">
+            <button type="submit">Save Certificate</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Add Engineering Project</h2>
+        <form id="projectForm">
+            <input id="projectTitle" placeholder="Project title" required>
+            <input id="projectCategory" placeholder="Category">
+            <textarea id="projectDescription" placeholder="Project description"></textarea>
+            <input id="projectTech" placeholder="Technologies used">
+            <input id="projectUrl" type="url" placeholder="Project live link">
+            <input id="projectGithub" type="url" placeholder="GitHub link">
+            <label>Project image (optional)</label>
+            <input id="projectImage" type="file" accept="image/*">
+            <button type="submit">Save Project</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Add Skill</h2>
+        <form id="skillForm">
+            <input id="skillName" placeholder="Skill name" required>
+            <input id="skillCategory" placeholder="Category">
+            <button type="submit">Save Skill</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Add Education</h2>
+        <form id="educationForm">
+            <input id="eduInstitution" placeholder="Institution" required>
+            <input id="eduQualification" placeholder="Qualification">
+            <input id="eduCourse" placeholder="Course">
+            <label>Start date</label>
+            <input id="eduStart" type="date">
+            <label>End date</label>
+            <input id="eduEnd" type="date">
+            <textarea id="eduDescription" placeholder="Description"></textarea>
+            <button type="submit">Save Education</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Upload CV</h2>
+        <input id="cvFile" type="file" accept=".pdf">
+        <button id="uploadCV">Upload CV</button>
+        <p id="cvResult"></p>
+    </div>
+
+    <p id="result" class="status"></p>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://jexdeooderfkjsddrzyn.supabase.co";
+const SUPABASE_KEY = "sb_publishable_gLOq_xH6ZnvyJheJqGH8cQ_VaPwcuB6";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const statusText = document.getElementById("status");
+const dashboard = document.getElementById("dashboard");
+const result = document.getElementById("result");
+
+async function checkAdmin() {
+    const { data: userData, error } = await db.auth.getUser();
+
+    if (error || !userData.user) {
+        window.location.href = "admin.html";
+        return;
+    }
+
+    const { data: admin, error: adminError } = await db
+        .from("admin_users")
+        .select("id")
+        .eq("id", userData.user.id)
+        .maybeSingle();
+
+    if (adminError || !admin) {
+        await db.auth.signOut();
+        window.location.href = "admin.html";
+        return;
+    }
+
+    statusText.textContent = "Welcome, Admin. Your access is verified.";
+    dashboard.style.display = "block";
+}
+
+checkAdmin();
+
+async function uploadFile(file, folder) {
+    if (!file) return null;
+
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const path = folder + "/" + Date.now() + "_" + safeName;
+
+    const { error } = await db.storage
+        .from("portfolio-files")
+        .upload(path, file);
+
+    if (error) throw error;
+
+    const { data } = db.storage
+        .from("portfolio-files")
+        .getPublicUrl(path);
+
+    return data.publicUrl;
+}
+
+function showResult(message) {
+    result.textContent = message;
+}
+
+// ADD CERTIFICATE
+document.getElementById("certificateForm")
+.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    showResult("Saving certificate...");
+
+    try {
+        const file = document.getElementById("certFile").files[0];
+        const fileUrl = await uploadFile(file, "certificates");
+
+        const { error } = await db.from("certificates").insert({
+            title: document.getElementById("certTitle").value,
+            institution: document.getElementById("certInstitution").value,
+            issue_date: document.getElementById("certDate").value || null,
+            description: document.getElementById("certDescription").value,
+            file_url: fileUrl
+        });
+
+        if (error) throw error;
+
+        this.reset();
+        showResult("Certificate saved successfully!");
+    } catch (error) {
+        showResult("Error: " + error.message);
+    }
+});
+
+// ADD PROJECT
+document.getElementById("projectForm")
+.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    showResult("Saving project...");
+
+    try {
+        const file = document.getElementById("projectImage").files[0];
+        const imageUrl = await uploadFile(file, "projects");
+
+        const { error } = await db.from("projects").insert({
+            title: document.getElementById("projectTitle").value,
+            category: document.getElementById("projectCategory").value,
+            description: document.getElementById("projectDescription").value,
+            technologies: document.getElementById("projectTech").value,
+            project_url: document.getElementById("projectUrl").value,
+            github_url: document.getElementById("projectGithub").value,
+            image_url: imageUrl
+        });
+
+        if (error) throw error;
+
+        this.reset();
+        showResult("Project saved successfully!");
+    } catch (error) {
+        showResult("Error: " + error.message);
+    }
+});
+
+// ADD SKILL
+document.getElementById("skillForm")
+.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    showResult("Saving skill...");
+
+    const { error } = await db.from("skills").insert({
+        name: document.getElementById("skillName").value,
+        category: document.getElementById("skillCategory").value
+    });
+
+    if (error) {
+        showResult("Error: " + error.message);
+        return;
+    }
+
+    this.reset();
+    showResult("Skill saved successfully!");
+});
+
+// ADD EDUCATION
+document.getElementById("educationForm")
+.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    showResult("Saving education...");
+
+    const { error } = await db.from("education").insert({
+        institution: document.getElementById("eduInstitution").value,
+        qualification: document.getElementById("eduQualification").value,
+        course: document.getElementById("eduCourse").value,
+        start_date: document.getElementById("eduStart").value || null,
+        end_date: document.getElementById("eduEnd").value || null,
+        description: document.getElementById("eduDescription").value
+    });
+
+    if (error) {
+        showResult("Error: " + error.message);
+        return;
+    }
+
+    this.reset();
+    showResult("Education saved successfully!");
+});
+
+// UPLOAD CV
+document.getElementById("uploadCV")
+.addEventListener("click", async function() {
+    const file = document.getElementById("cvFile").files[0];
+    const cvResult = document.getElementById("cvResult");
+
+    if (!file) {
+        cvResult.textContent = "Please select your CV PDF first.";
+        return;
+    }
+
+    cvResult.textContent = "Uploading CV...";
+
+    try {
+        const url = await uploadFile(file, "cv");
+
+        cvResult.innerHTML = "";
+        const link = document.createElement("a");
+        link.href = url;
+        link.textContent = "Open uploaded CV";
+        link.target = "_blank";
+        link.rel = "noopener";
+        cvResult.appendChild(link);
+
+        const copyButton = document.createElement("button");
+        copyButton.textContent = "Copy CV link";
+        copyButton.onclick = async () => {
+            await navigator.clipboard.writeText(url);
+            cvResult.appendChild(document.createTextNode(" Link copied."));
+        };
+        cvResult.appendChild(copyButton);
+
+    } catch (error) {
+        cvResult.textContent = "Error: " + error.message;
+    }
+});
+
+// LOGOUT
+document.getElementById("logoutBtn")
+.addEventListener("click", async function() {
+    await db.auth.signOut();
+    window.location.href = "admin.html";
+});
+</script>
+</body>
+</html>
